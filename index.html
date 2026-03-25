@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brow & Lash Bar — Beauty Salon Tbilisi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold:   { DEFAULT: '#B8892A', light: '#E8D5A8', pale: '#FAF3E7' },
+            blush:  { DEFAULT: '#D4A090', light: '#F2E0DA', dark: '#A8705F' },
+            ivory:  { DEFAULT: '#FDF7F0', dark: '#F3E9DC' },
+            wine:   { DEFAULT: '#5C2D35', light: '#7A3E48' },
+            warm:   { DEFAULT: '#2E1A12', mid: '#6B4535', light: '#9C7060' },
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            sans:  ['DM Sans', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* Ornamental divider */
+    .ornament::before,
+    .ornament::after {
+      content: '';
+      display: inline-block;
+      width: 48px;
+      height: 1px;
+      background: currentColor;
+      vertical-align: middle;
+      margin: 0 12px;
+      opacity: 0.4;
+    }
+
+    /* Hero parallax feel */
+    .hero-bg {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: -20px;
+      background-image: url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center 30%;
+      filter: blur(5px);
+      transform: scale(1.05);
+      z-index: 0;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(20,8,4,0.75) 0%, rgba(20,8,4,0.60) 50%, rgba(20,8,4,0.82) 100%);
+      z-index: 1;
+    }
+    .hero-bg > * {
+      position: relative;
+      z-index: 2;
+    }
+
+/* Gold shimmer underline */
+    .gold-line {
+      display: block;
+      width: 48px;
+      height: 2px;
+      background: linear-gradient(90deg, #B8892A, #E8D5A8, #B8892A);
+      margin: 12px auto 0;
+    }
+  </style>
+</head>
+<body class="bg-ivory font-sans text-warm antialiased">
+
+  <!-- ── NAV ────────────────────────────────────────────────────────────── -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-ivory/95 backdrop-blur-sm border-b border-gold-light/60">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+
+      <a href="#" class="font-serif text-lg tracking-[0.15em] uppercase text-warm shrink-0">
+        Brow <span class="text-gold">&amp;</span> Lash Bar
+      </a>
+
+      <nav class="hidden md:flex gap-8 text-sm font-sans font-light tracking-wide text-warm/60">
+        <a href="#services" class="hover:text-gold transition-colors" data-i18n="nav_services">Services</a>
+        <a href="#gallery"  class="hover:text-gold transition-colors" data-i18n="nav_gallery">Gallery</a>
+        <a href="#reviews"  class="hover:text-gold transition-colors" data-i18n="nav_reviews">Reviews</a>
+        <a href="#contact"  class="hover:text-gold transition-colors" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-3 shrink-0">
+        <button id="lang-toggle"
+          class="flex items-center gap-1.5 border border-warm/20 text-warm/70 text-xs tracking-widest uppercase px-3 py-2 hover:border-gold hover:text-gold transition-colors font-sans"
+          aria-label="Switch language">
+          <img src="https://flagcdn.com/20x15/ge.png" width="20" height="15" alt="Georgian flag" />
+          GE
+        </button>
+        <a href="https://n129312.alteg.io" target="_blank" rel="noopener"
+           class="bg-wine text-ivory text-sm tracking-widest uppercase px-6 py-2.5 hover:bg-wine-light transition-colors font-sans"
+           data-i18n="btn_book_now">Book Now</a>
+      </div>
+
+      <!-- Mobile -->
+      <div class="md:hidden flex items-center gap-2">
+        <button id="lang-toggle-mobile"
+          class="flex items-center gap-1 border border-warm/20 text-warm/70 text-xs tracking-widest uppercase px-2 py-1.5 font-sans"
+          aria-label="Switch language">
+          <img src="https://flagcdn.com/20x15/ge.png" width="20" height="15" alt="Georgian flag" />
+          GE
+        </button>
+        <button id="menu-btn" class="p-2 text-warm" aria-label="Open menu">
+          <svg width="22" height="16" viewBox="0 0 22 16" fill="none">
+            <rect y="0"  width="22" height="2" rx="1" fill="currentColor"/>
+            <rect y="7"  width="22" height="2" rx="1" fill="currentColor"/>
+            <rect y="14" width="22" height="2" rx="1" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-ivory border-t border-gold-light/40 px-6 pb-5 pt-4 flex flex-col gap-4 text-sm tracking-wide">
+      <a href="#services" class="hover:text-gold transition-colors" data-i18n="nav_services">Services</a>
+      <a href="#gallery"  class="hover:text-gold transition-colors" data-i18n="nav_gallery">Gallery</a>
+      <a href="#reviews"  class="hover:text-gold transition-colors" data-i18n="nav_reviews">Reviews</a>
+      <a href="#contact"  class="hover:text-gold transition-colors" data-i18n="nav_contact">Contact</a>
+      <a href="https://n129312.alteg.io" target="_blank" rel="noopener"
+         class="mt-1 bg-wine text-ivory text-center tracking-widest uppercase px-5 py-3"
+         data-i18n="btn_book_now">Book Now</a>
+    </div>
+  </header>
+
+
+  <!-- ── HERO ───────────────────────────────────────────────────────────── -->
+  <section class="hero-bg pt-16 min-h-screen flex flex-col justify-center relative">
+    <div class="max-w-6xl mx-auto px-6 py-28 text-center text-ivory">
+      <div class="fade-up">
+        <p class="ornament text-gold text-sm tracking-[0.4em] uppercase mb-6 font-sans drop-shadow-lg" data-i18n="hero_tag">
+          Beauty Salon · Tbilisi
+        </p>
+        <h1 class="font-serif text-7xl md:text-8xl lg:text-9xl leading-[1.05] mb-4 drop-shadow-2xl">
+          Brow <em class="not-italic text-gold">&amp;</em><br />Lash Bar
+        </h1>
+        <span class="gold-line mb-8 block mx-auto"></span>
+        <p class="text-ivory/90 font-sans font-light text-xl leading-relaxed mb-10 max-w-md mx-auto drop-shadow-lg" data-i18n="hero_desc">
+          Precision brow design, lash artistry, and hair color — by masters who care about every detail.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a href="https://n129312.alteg.io" target="_blank" rel="noopener"
+             class="bg-gold text-ivory tracking-widest uppercase text-sm px-10 py-4 hover:bg-gold/90 transition-colors font-sans shadow-lg"
+             data-i18n="btn_book_appt">Book Appointment</a>
+          <a href="#services"
+             class="border border-ivory/50 text-ivory tracking-widest uppercase text-sm px-10 py-4 hover:border-gold hover:text-gold transition-colors font-sans"
+             data-i18n="btn_our_services">Our Services</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rating pill floating bottom -->
+    <div class="fade-up absolute bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-6 bg-warm/70 backdrop-blur-sm border border-gold/30 px-8 py-4 text-ivory" style="transition-delay:0.3s">
+      <div class="text-center">
+        <p class="font-serif text-3xl leading-none text-gold">4.9</p>
+        <p class="text-ivory/50 text-xs font-sans mt-1" data-i18n="hero_reviews">953 Google Reviews</p>
+      </div>
+      <div class="w-px h-10 bg-gold/30"></div>
+      <div class="flex flex-col gap-1">
+        <div class="flex gap-0.5">
+          <svg class="w-4 h-4 text-gold" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-4 h-4 text-gold" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-4 h-4 text-gold" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-4 h-4 text-gold" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-4 h-4 text-gold" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        </div>
+        <p class="text-ivory/50 text-xs font-sans" data-i18n="hero_hours">Open · Closes 9 pm</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── SERVICES ───────────────────────────────────────────────────────── -->
+  <section id="services" class="bg-ivory py-28">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="fade-up text-center mb-16">
+        <p class="text-gold text-xs tracking-[0.4em] uppercase font-sans mb-3" data-i18n="services_tag">What We Offer</p>
+        <h2 class="font-serif text-5xl text-warm" data-i18n="services_heading">Our Services</h2>
+        <span class="gold-line"></span>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <!-- Card 1 — Brows -->
+        <div class="fade-up group overflow-hidden bg-ivory-dark shadow-sm hover:shadow-xl transition-shadow duration-500">
+          <div class="p-8">
+            <p class="text-gold text-xs tracking-[0.3em] uppercase font-sans mb-2">01</p>
+            <h3 class="font-serif text-2xl text-warm mb-3" data-i18n="svc1_title">Eyebrow Design</h3>
+            <p class="text-warm/55 font-sans font-light leading-relaxed text-sm" data-i18n="svc1_desc">
+              Permanent makeup and precision shaping tailored to your face. Master Eka brings years of experience to every procedure.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 2 — Lashes -->
+        <div class="fade-up group overflow-hidden bg-ivory-dark shadow-sm hover:shadow-xl transition-shadow duration-500" style="transition-delay:0.1s">
+          <div class="p-8">
+            <p class="text-gold text-xs tracking-[0.3em] uppercase font-sans mb-2">02</p>
+            <h3 class="font-serif text-2xl text-warm mb-3" data-i18n="svc2_title">Lash Artistry</h3>
+            <p class="text-warm/55 font-sans font-light leading-relaxed text-sm" data-i18n="svc2_desc">
+              Volume and definition crafted to complement your look. Master Kristina delivers stunning results that last.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 3 — Hair -->
+        <div class="fade-up group overflow-hidden bg-ivory-dark shadow-sm hover:shadow-xl transition-shadow duration-500" style="transition-delay:0.2s">
+          <div class="p-8">
+            <p class="text-gold text-xs tracking-[0.3em] uppercase font-sans mb-2">03</p>
+            <h3 class="font-serif text-2xl text-warm mb-3" data-i18n="svc3_title">Hair Coloring</h3>
+            <p class="text-warm/55 font-sans font-light leading-relaxed text-sm" data-i18n="svc3_desc">
+              From subtle highlights to bold transformations. Master Giorgi's exceptional color work speaks for itself.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── ABOUT STRIP ────────────────────────────────────────────────────── -->
+  <section class="bg-wine py-20">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="fade-up">
+        <p class="text-gold text-xs tracking-[0.4em] uppercase font-sans mb-4" data-i18n="about_tag">About the Studio</p>
+        <h2 class="font-serif text-4xl md:text-5xl text-ivory leading-tight mb-6" data-i18n="about_heading">
+          Where Precision<br />Meets Beauty
+        </h2>
+        <p class="text-ivory/65 font-sans font-light leading-relaxed mb-8" data-i18n="about_desc">
+          Located in the heart of Tbilisi, our studio is a sanctuary of refined beauty. Our masters combine artistry with technique to deliver results that feel as good as they look.
+        </p>
+        <a href="https://n129312.alteg.io" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-3 text-gold border-b border-gold/40 pb-1 text-sm tracking-widest uppercase font-sans hover:border-gold transition-colors"
+           data-i18n="about_cta">
+          Reserve Your Visit
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── GALLERY ────────────────────────────────────────────────────────── -->
+  <section id="gallery" class="bg-ivory-dark py-28">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="fade-up text-center mb-16">
+        <p class="text-gold text-xs tracking-[0.4em] uppercase font-sans mb-3" data-i18n="gallery_tag">Our Work</p>
+        <h2 class="font-serif text-5xl text-warm" data-i18n="gallery_heading">Studio Gallery</h2>
+        <span class="gold-line"></span>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ── REVIEWS ────────────────────────────────────────────────────────── -->
+  <section id="reviews" class="bg-ivory py-28">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="fade-up text-center mb-16">
+        <p class="text-gold text-xs tracking-[0.4em] uppercase font-sans mb-3" data-i18n="reviews_tag">What Clients Say</p>
+        <h2 class="font-serif text-5xl text-warm" data-i18n="reviews_heading">953 Happy Clients</h2>
+        <span class="gold-line"></span>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+
+        <!-- Review 1 -->
+        <div class="fade-up bg-ivory-dark p-10 relative border-l-2 border-gold">
+          <svg class="absolute top-8 right-8 w-10 h-10 text-gold/15 font-serif" viewBox="0 0 40 30" fill="currentColor">
+            <path d="M0 30V18.75C0 8.125 6.25 2.5 18.75 0l2.5 3.75C15 5.625 11.875 9.375 11.25 15H20V30H0zm20 0V18.75C20 8.125 26.25 2.5 38.75 0l2.5 3.75C35 5.625 31.875 9.375 31.25 15H40V30H20z"/>
+          </svg>
+          <div class="flex gap-1 mb-6">
+            <svg class="w-4 h-4 text-gold" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="font-serif text-xl text-warm italic leading-relaxed mb-8" data-i18n="review1_text">
+            "Very professional and carefully permanent eyebrows procedure was done by master Eka. She has good experience of face permanent makeup. I got my dream eyebrows here."
+          </p>
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-full bg-blush flex items-center justify-center text-warm text-sm font-serif font-medium">A</div>
+            <div>
+              <p class="text-warm text-sm font-sans font-medium">Anna</p>
+              <p class="text-warm/40 text-xs font-sans" data-i18n="review1_date">7 months ago · Google</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="fade-up bg-ivory-dark p-10 relative border-l-2 border-gold" style="transition-delay:0.1s">
+          <svg class="absolute top-8 right-8 w-10 h-10 text-gold/15 font-serif" viewBox="0 0 40 30" fill="currentColor">
+            <path d="M0 30V18.75C0 8.125 6.25 2.5 18.75 0l2.5 3.75C15 5.625 11.875 9.375 11.25 15H20V30H0zm20 0V18.75C20 8.125 26.25 2.5 38.75 0l2.5 3.75C35 5.625 31.875 9.375 31.25 15H40V30H20z"/>
+          </svg>
+          <div class="flex gap-1 mb-6">
+            <svg class="w-4 h-4 text-gold" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="font-serif text-xl text-warm italic leading-relaxed mb-8" data-i18n="review2_text">
+            "I love my eyebrows and lashes. Kristina did an amazing job. Giorgi did my hair color and he did an absolutely great job."
+          </p>
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-full bg-blush flex items-center justify-center text-warm text-sm font-serif font-medium">C</div>
+            <div>
+              <p class="text-warm text-sm font-sans font-medium">Coco</p>
+              <p class="text-warm/40 text-xs font-sans" data-i18n="review2_date">4 months ago · Google</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── CTA BANNER ─────────────────────────────────────────────────────── -->
+  <section class="bg-wine py-28">
+    <div class="fade-up max-w-6xl mx-auto px-6 text-center flex flex-col items-center gap-6">
+      <p class="text-gold text-xs tracking-[0.4em] uppercase font-sans" data-i18n="cta_tag">Ready to Transform?</p>
+      <h2 class="font-serif text-5xl md:text-6xl text-ivory leading-tight" data-i18n="cta_heading">Book Your Appointment Today</h2>
+      <span class="gold-line"></span>
+      <a href="https://n129312.alteg.io" target="_blank" rel="noopener"
+         class="mt-4 inline-flex items-center gap-3 bg-gold text-ivory tracking-widest uppercase text-sm px-12 py-4 hover:bg-gold/90 transition-colors font-sans shadow-lg"
+         data-i18n="btn_book_online">Book Online</a>
+    </div>
+  </section>
+
+
+  <!-- ── CONTACT ────────────────────────────────────────────────────────── -->
+  <section id="contact" class="bg-ivory py-28">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="fade-up text-center mb-16">
+        <p class="text-gold text-xs tracking-[0.4em] uppercase font-sans mb-3" data-i18n="contact_tag">Find Us</p>
+        <h2 class="font-serif text-5xl text-warm" data-i18n="contact_heading">Visit the Studio</h2>
+        <span class="gold-line"></span>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-10 text-center">
+        <div class="fade-up flex flex-col items-center gap-4">
+          <div class="w-14 h-14 rounded-full bg-gold-pale border border-gold/30 flex items-center justify-center">
+            <svg class="w-6 h-6 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="12" cy="9" r="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl text-warm" data-i18n="contact_addr_title">Address</h3>
+          <p class="text-warm/55 text-sm font-sans font-light leading-relaxed" data-i18n="contact_addr_body">
+            10 Alexander Kazbegi Ave<br />Tbilisi 0160
+          </p>
+        </div>
+
+        <div class="fade-up flex flex-col items-center gap-4" style="transition-delay:0.1s">
+          <div class="w-14 h-14 rounded-full bg-gold-pale border border-gold/30 flex items-center justify-center">
+            <svg class="w-6 h-6 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.47 11.47 0 003.59.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.59a1 1 0 01-.24 1.01l-2.21 2.2z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl text-warm" data-i18n="contact_phone_title">Phone</h3>
+          <a href="tel:+995599335010" class="text-warm/55 text-sm font-sans font-light hover:text-gold transition-colors">
+            +995 599 33 50 10
+          </a>
+        </div>
+
+        <div class="fade-up flex flex-col items-center gap-4" style="transition-delay:0.2s">
+          <div class="w-14 h-14 rounded-full bg-gold-pale border border-gold/30 flex items-center justify-center">
+            <svg class="w-6 h-6 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12,6 12,12 16,14"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl text-warm" data-i18n="contact_hours_title">Hours</h3>
+          <p class="text-warm/55 text-sm font-sans font-light" data-i18n="contact_hours_body">
+            Open daily<br />Closes at 9:00 PM
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── FOOTER ─────────────────────────────────────────────────────────── -->
+  <footer class="bg-warm py-10">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="font-serif text-ivory/70 text-base tracking-[0.2em] uppercase">
+        Brow <span class="text-gold">&amp;</span> Lash Bar
+      </p>
+      <p class="text-ivory/30 text-xs font-sans" data-i18n="footer_copy">10 Alexander Kazbegi Ave, Tbilisi · © 2024</p>
+    </div>
+  </footer>
+
+
+  <!-- ── SCRIPTS ────────────────────────────────────────────────────────── -->
+  <script>
+    // ── Translations ─────────────────────────────────────────────────────
+    const i18n = {
+      en: {
+        nav_services:        'Services',
+        nav_gallery:         'Gallery',
+        nav_reviews:         'Reviews',
+        nav_contact:         'Contact',
+        btn_book_now:        'Book Now',
+        hero_tag:            'Beauty Salon · Tbilisi',
+        hero_desc:           'Precision brow design, lash artistry, and hair color — by masters who care about every detail.',
+        btn_book_appt:       'Book Appointment',
+        btn_our_services:    'Our Services',
+        hero_reviews:        '953 Google Reviews',
+        hero_hours:          'Open · Closes 9 pm',
+        services_tag:        'What We Offer',
+        services_heading:    'Our Services',
+        svc1_title:          'Eyebrow Design',
+        svc1_desc:           'Permanent makeup and precision shaping tailored to your face. Master Eka brings years of experience to every procedure.',
+        svc2_title:          'Lash Artistry',
+        svc2_desc:           'Volume and definition crafted to complement your look. Master Kristina delivers stunning results that last.',
+        svc3_title:          'Hair Coloring',
+        svc3_desc:           "From subtle highlights to bold transformations. Master Giorgi's exceptional color work speaks for itself.",
+        about_tag:           'About the Studio',
+        about_heading:       'Where Precision<br />Meets Beauty',
+        about_desc:          'Located in the heart of Tbilisi, our studio is a sanctuary of refined beauty. Our masters combine artistry with technique to deliver results that feel as good as they look.',
+        about_cta:           'Reserve Your Visit',
+        gallery_tag:         'Our Work',
+        gallery_heading:     'Studio Gallery',
+        reviews_tag:         'What Clients Say',
+        reviews_heading:     '953 Happy Clients',
+        review1_text:        '"Very professional and carefully permanent eyebrows procedure was done by master Eka. She has good experience of face permanent makeup. I got my dream eyebrows here."',
+        review1_date:        '7 months ago · Google',
+        review2_text:        '"I love my eyebrows and lashes. Kristina did an amazing job. Giorgi did my hair color and he did an absolutely great job."',
+        review2_date:        '4 months ago · Google',
+        cta_tag:             'Ready to Transform?',
+        cta_heading:         'Book Your Appointment Today',
+        btn_book_online:     'Book Online',
+        contact_tag:         'Find Us',
+        contact_heading:     'Visit the Studio',
+        contact_addr_title:  'Address',
+        contact_addr_body:   '10 Alexander Kazbegi Ave<br />Tbilisi 0160',
+        contact_phone_title: 'Phone',
+        contact_hours_title: 'Hours',
+        contact_hours_body:  'Open daily<br />Closes at 9:00 PM',
+        footer_copy:         '10 Alexander Kazbegi Ave, Tbilisi · © 2024',
+      },
+      ka: {
+        nav_services:        'სერვისები',
+        nav_gallery:         'გალერეა',
+        nav_reviews:         'შეფასებები',
+        nav_contact:         'კონტაქტი',
+        btn_book_now:        'დაჯავშნა',
+        hero_tag:            'სილამაზის სალონი · თბილისი',
+        hero_desc:           'წარბების ზუსტი დიზაინი, წამწამების ხელოვნება და თმის შეღებვა — ოსტატები, რომლებიც ყოველ დეტალზე ზრუნავენ!',
+        btn_book_appt:       'სეანსის დაჯავშნა',
+        btn_our_services:    'ჩვენი სერვისები',
+        hero_reviews:        '953 Google შეფასება',
+        hero_hours:          'ღია · იხურება 21:00-ზე',
+        services_tag:        'რას გთავაზობთ',
+        services_heading:    'ჩვენი სერვისები',
+        svc1_title:          'წარბების დიზაინი',
+        svc1_desc:           'მუდმივი მაკიაჟი და ზუსტი ფორმირება თქვენი სახის მიხედვით. ოსტატი ეკა თითოეულ პროცედურას წლების გამოცდილებით ასრულებს.',
+        svc2_title:          'წამწამების ხელოვნება',
+        svc2_desc:           'მოცულობა და გამოხატულება, რომელიც თქვენს სახეს ავსებს. ოსტატი კრისტინა გრძელვადიანი შედეგებს გთავაზობთ.',
+        svc3_title:          'თმის შეღებვა',
+        svc3_desc:           'ნაზი ჰაილაიტებიდან გამბედავ ტრანსფორმაციებამდე. ოსტატი გიორგის განსაკუთრებული ფერადი სამუშაო თავად მეტყველებს.',
+        about_tag:           'სტუდიის შესახებ',
+        about_heading:       'სადაც სიზუსტე<br />ხვდება სილამაზეს',
+        about_desc:          'თბილისის გულში მდებარე ჩვენი სტუდია დახვეწილი სილამაზის სავანეა. ჩვენი ოსტატები ხელოვნებასა და ტექნიკას აერთიანებენ, რათა მიაღწიონ შედეგებს, რომლებიც ისეთივე კარგად გამოიყურება, როგორც კარგად გრძნობთ თავს.',
+        about_cta:           'დაჯავშნეთ ვიზიტი',
+        gallery_tag:         'ჩვენი სამუშაო',
+        gallery_heading:     'სტუდიის გალერეა',
+        reviews_tag:         'რას ამბობენ კლიენტები',
+        reviews_heading:     '953 კმაყოფილი კლიენტი',
+        review1_text:        '„ოსტატ ეკამ ძალიან პროფესიონალურად შეასრულა წარბების მუდმივი მაკიაჟი. მას კარგი გამოცდილება აქვს სახის პერმანენტულ მაკიაჟში. სწორედ აქ მივიღე ჩემი ოცნების წარბები."',
+        review1_date:        '7 თვის წინ · Google',
+        review2_text:        '„მე მიყვარს ჩემი წარბები და წამწამები. კრისტინამ საოცარი სამუშაო შეასრულა. გიორგიმ ჩემი თმა შეღება — ეს ნამდვილად შესანიშნავი სამუშაო იყო."',
+        review2_date:        '4 თვის წინ · Google',
+        cta_tag:             'მზად ხართ ცვლილებისთვის?',
+        cta_heading:         'დაჯავშნეთ ვიზიტი დღესვე',
+        btn_book_online:     'ონლაინ დაჯავშნა',
+        contact_tag:         'მოგვიძებნეთ',
+        contact_heading:     'ეწვიეთ სტუდიას',
+        contact_addr_title:  'მისამართი',
+        contact_addr_body:   'ალექსანდრე ყაზბეგის გამზ. 10<br />თბილისი 0160',
+        contact_phone_title: 'ტელეფონი',
+        contact_hours_title: 'სამუშაო საათები',
+        contact_hours_body:  'ყოველდღე ღია<br />იხურება 21:00-ზე',
+        footer_copy:         'ალექსანდრე ყაზბეგის გამზირი 10, თბილისი · © 2024',
+      },
+    };
+
+    let currentLang = 'en';
+
+    function applyLang(lang) {
+      const dict = i18n[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+      document.documentElement.lang = lang;
+      const flag = lang === 'en' ? 'ge' : 'gb';
+      const code = lang === 'en' ? 'GE' : 'EN';
+      const html = `<img src="https://flagcdn.com/20x15/${flag}.png" width="20" height="15" alt="${code} flag" /> ${code}`;
+      document.getElementById('lang-toggle').innerHTML        = html;
+      document.getElementById('lang-toggle-mobile').innerHTML = html;
+    }
+
+    function toggleLang() {
+      currentLang = currentLang === 'en' ? 'ka' : 'en';
+      applyLang(currentLang);
+    }
+
+    document.getElementById('lang-toggle').addEventListener('click', toggleLang);
+    document.getElementById('lang-toggle-mobile').addEventListener('click', toggleLang);
+
+    // Mobile menu
+    const menuBtn    = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(a =>
+      a.addEventListener('click', () => mobileMenu.classList.add('hidden'))
+    );
+
+    // Scroll fade-in
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
